@@ -1,11 +1,11 @@
 #include <Arduino.h>
 // === Motor Driver Pins (L298N) ===
-#define ENA 11
-#define IN1 13
-#define IN2 12
-#define IN3 8
-#define IN4 7
-#define ENB 6
+#define ENA 15
+#define IN1 2
+#define IN2 4
+#define IN3 16
+#define IN4 17
+#define ENB 5
 
 #define baseSpeed 127 // Base speed for both motors
 
