@@ -1,4 +1,9 @@
 #include <Arduino.h>
+#ifndef enWalls
+#include "WallsEnum.h"
+
+#endif
+
 #define FRONT_ULTRASONIC_ECHO_PIN 14
 #define FRONT_ULTRASONIC_TRIG_PIN 12
 #define RIGHT_ULTRASONIC_ECHO_PIN 33
@@ -38,4 +43,16 @@ float getRightDistance()
 float getLEFTDistance()
 {
   return readUltrasonic(LEFT_ULTRASONIC_ECHO_PIN, LEFT_ULTRASONIC_TRIG_PIN);
+}
+
+enWalls checkWalls(float frontThreshold = 2.0, float sideThreshold = 2)
+{
+  enWalls walls = enWalls::None;
+  if (getFrontDistance() < frontThreshold)
+    walls |= enWalls::Top;
+  if (getRightDistance() < sideThreshold)
+    walls |= enWalls::Right;
+  if (getLEFTDistance() < sideThreshold)
+    walls |= enWalls::Left;
+  return walls;
 }
